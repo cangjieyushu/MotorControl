@@ -65,20 +65,20 @@ void SysTick_Handler(void)
 #if (HW_FUN_MC_ENABLE != 0U)
 void TIMER2_IRQHandler(void)
 {
-    if(timer_interrupt_flag_get(HW_MC_STIM, TIMER_INT_FLAG_CH0))
+    if(timer_interrupt_flag_get(HW_MC_STIM, TIMER_INT_FLAG_CH1))
     {
-        timer_interrupt_flag_clear(HW_MC_STIM, TIMER_INT_FLAG_CH0);
+        timer_interrupt_flag_clear(HW_MC_STIM, TIMER_INT_FLAG_CH1);
         MCSQ_Switch_Flow(HW_FUN_MC_MOTOR_NUMBER_N0);
     }
 }
 #endif
 
 #if (HW_FUN_MC_ENABLE != 0U)
-void TIMER0_Channel_IRQHandler(void)
+void TIMER14_IRQHandler(void)
 {
-    if(timer_interrupt_flag_get(HW_MC_PWM, TIMER_INT_FLAG_CH3))
+    if(timer_interrupt_flag_get(HW_MC_DTIM, TIMER_INT_FLAG_CH1))
     {
-        timer_interrupt_flag_clear(HW_MC_PWM, TIMER_INT_FLAG_CH3);
+        timer_interrupt_flag_clear(HW_MC_DTIM, TIMER_INT_FLAG_CH1);
         MCSQ_ADC_Trig_Flow(HW_FUN_MC_MOTOR_NUMBER_N0);
     }
 }

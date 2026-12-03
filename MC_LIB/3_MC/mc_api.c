@@ -149,7 +149,7 @@ Q32U_ MC_API_Motor_Read_Speed(Q32U_ motor_num)
  */
 Q32U_ MC_API_Motor_Read_Iphase(Q32U_ motor_num)
 {
-    return Q32I_RHT_14(pMC_API[motor_num]->Motor_API.Real_Iphase_pu * pMC_API[motor_num]->Motor_API.Max_Iphase_0p01A);
+    return Q32I_RHT_14(pMC_API[motor_num]->Motor_API.Real_Iphase_pu * pMC_API[motor_num]->Motor_API.Max_Iphase_mA);
 }
 
 /**
@@ -159,7 +159,7 @@ Q32U_ MC_API_Motor_Read_Iphase(Q32U_ motor_num)
  */
 Q32U_ MC_API_Motor_Read_Ibus(Q32U_ motor_num)
 {
-    return Q32I_RHT_14(pMC_API[motor_num]->Motor_API.Real_Ibus_pu * pMC_API[motor_num]->Motor_API.Max_IBus_0p01A);
+    return Q32I_RHT_14(pMC_API[motor_num]->Motor_API.Real_Ibus_pu * pMC_API[motor_num]->Motor_API.Max_IBus_mA);
 }
 
 /**

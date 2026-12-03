@@ -23,8 +23,8 @@
  */
 void BSP_SYS_ISR_Init(void)
 {
-    nvic_irq_enable(TIMER0_Channel_IRQn,          0);    /* 触发中断 */
-    nvic_irq_enable(TIMER2_IRQn,                  1);    /* 比较中断 */
-    nvic_irq_enable(ADC_CMP_IRQn,                 1);    /* ADC 中断 */
-    nvic_irq_enable(SysTick_IRQn,                 4);    /* SYS 中断 */
+    nvic_irq_enable(TIMER14_IRQn,   0);    /* 触发中断 */
+    nvic_irq_enable(TIMER2_IRQn,    1);    /* 比较中断 */
+    nvic_irq_enable(ADC_CMP_IRQn,   1);    /* ADC 中断 */
+    nvic_irq_enable(SysTick_IRQn,   3);    /* SYS 中断 */
 }

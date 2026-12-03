@@ -208,7 +208,13 @@ void BSP_SYS_CLK_Init(void)
 
     BSP_SYS_CLK_SysTickConfig();
 
+    /* enable CMP clock */
     rcu_periph_clock_enable(RCU_CFGCMP);
+
+    /* config ADC clock */
+    rcu_adc_clock_config(RCU_ADCCK_APB2_DIV4);
+    /* config USART clock */
+    rcu_usart_clock_config(RCU_USART0SRC_CKAPB2);
 
     /* enable GPIOAB clock */
     rcu_periph_clock_enable(RCU_GPIOA);
@@ -219,23 +225,17 @@ void BSP_SYS_CLK_Init(void)
     /* enable timer13 clock */
     rcu_periph_clock_enable(RCU_TIMER2);
     rcu_periph_clock_enable(RCU_TIMER13);
-
-    /* enable CMP clock */
-    rcu_periph_clock_enable(RCU_CFGCMP);
-
-    /* config ADC clock */
-    rcu_adc_clock_config(RCU_ADCCK_APB2_DIV4);
-    /* config USART clock */
-    rcu_usart_clock_config(RCU_USART0SRC_CKAPB2);
-
-    /* enable USART clock */
-    rcu_periph_clock_enable(RCU_USART0);
-    rcu_periph_clock_enable(RCU_SPI0);
+    rcu_periph_clock_enable(RCU_TIMER14);
 
     /* enable ADC clock */
     rcu_periph_clock_enable(RCU_ADC);
+    rcu_periph_clock_enable(RCU_CFGCMP);
     /* enable DMA clock */
     rcu_periph_clock_enable(RCU_DMA);
+    
+    /* enable USART clock */
+    rcu_periph_clock_enable(RCU_USART0);
+    rcu_periph_clock_enable(RCU_SPI0);
 
     syscfg_deinit();
     syscfg_dma_remap_enable(SYSCFG_DMA_REMAP_USART0TX);

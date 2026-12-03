@@ -45,21 +45,17 @@ void BSP_MC_TIM_Init(void)
     timer_initpara.repetitioncounter = 0U;
     timer_init(HW_MC_STIM, &timer_initpara);
 
-    /* CH0 用于延迟换向比较中断（单脉冲模式） */
-    timer_channel_output_pulse_value_config(HW_MC_STIM, TIMER_CH_0, 1);
-    timer_channel_output_mode_config(HW_MC_STIM, TIMER_CH_0, TIMER_OC_MODE_PWM0);
-    timer_channel_output_shadow_config(HW_MC_STIM, TIMER_CH_0, TIMER_OC_SHADOW_DISABLE);
+    /* CH1 用于延迟换向比较中断（单脉冲模式） */
+    timer_channel_output_pulse_value_config(HW_MC_STIM, TIMER_CH_1, 1);
+    timer_channel_output_mode_config(HW_MC_STIM, TIMER_CH_1, TIMER_OC_MODE_PWM0);
+    timer_channel_output_shadow_config(HW_MC_STIM, TIMER_CH_1, TIMER_OC_SHADOW_DISABLE);
 
     timer_auto_reload_shadow_disable(HW_MC_STIM);
 
     /* ---- 3. 清标志，先关闭，等换向时由状态机启动 ---- */
-    timer_interrupt_flag_clear(HW_MC_STIM, TIMER_INT_FLAG_UP);
-    timer_interrupt_flag_clear(HW_MC_STIM, TIMER_INT_FLAG_CH0);
     timer_interrupt_flag_clear(HW_MC_STIM, TIMER_INT_FLAG_CH1);
-    timer_interrupt_flag_clear(HW_MC_STIM, TIMER_INT_FLAG_CH2);
-    timer_interrupt_flag_clear(HW_MC_STIM, TIMER_INT_FLAG_CH3);
 
     timer_disable(HW_MC_STIM);
 
-    timer_interrupt_enable(HW_MC_STIM, TIMER_INT_CH0);
+    timer_interrupt_enable(HW_MC_STIM, TIMER_INT_CH1);
 }

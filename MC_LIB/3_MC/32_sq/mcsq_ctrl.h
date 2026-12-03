@@ -285,9 +285,10 @@ typedef struct {
 typedef struct {
     Q32U_ V_Q32U_Stall_cnt;            /**< 堵转计数 */
     Q32U_ V_Q32U_Stall_Switch_cnt;     /**< 上次换向次数 */
-
+    
     Q32U_ P_Q16U_Stall_Count;          /**< 堵转计数阈值 */
     Q32U_ P_Q06U_Stall_Switch_Coeff;   /**< 换向波动系数 */
+    Q32U_ P_Q32U_Stall_Switch_Min_Time_TL;  /**< 最小换向时间 */
 } ST_STALL_CONTROL;
 
 /**

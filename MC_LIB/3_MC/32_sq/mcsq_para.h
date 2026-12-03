@@ -132,8 +132,9 @@
 #define IPHASE_PID_OUTMIN               (DUTY_CTRL_MIN)
 
 /* ---- 堵转保护 ---- */
-#define MOTOR_STALL_SWITCH_COEFF        (0U)     /**< 换相波动堵转判断系数 */
-#define MOTOR_STALL_ERROR_TIME          (350U)   /**< 堵转时间（ms） */
+#define MOTOR_STALL_SWITCH_COEFF        (21U)       /**< 换相波动堵转判断系数 */
+#define MOTOR_STALL_ERROR_TIME          (350U)      /**< 堵转时间（ms） */
+#define MOTOR_STALL_SWITCH_MIN_TIME_TL  (50U)       /**< 最小换相时间 */
 
 /* ======================== 3. Typedefs ===================== */
 

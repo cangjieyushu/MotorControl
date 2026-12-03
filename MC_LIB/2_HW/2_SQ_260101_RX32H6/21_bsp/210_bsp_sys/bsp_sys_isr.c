@@ -32,6 +32,6 @@ void BSP_SYS_ISR_Init(void)
     NVIC_SetPriority(ADC_IRQn,     1);                  /* ADC ÖÐ¶Ï */
     NVIC_EnableIRQ(ADC_IRQn);
 
-    NVIC_SetPriority(SysTick_IRQn, 4);                  /* SysTick ÖÐ¶Ï */
+    NVIC_SetPriority(SysTick_IRQn, 3);                  /* SysTick ÖÐ¶Ï */
     NVIC_EnableIRQ(SysTick_IRQn);
 }

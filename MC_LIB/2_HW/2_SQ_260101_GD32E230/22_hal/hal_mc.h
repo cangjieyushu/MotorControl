@@ -66,7 +66,7 @@ static inline void HAL_MC_ADC_Soft_Trigger(void)
  */
 static inline void HAL_MC_ADC_TrigTime_Set(Q32U_ count)
 {
-    TIMER_CH3CV(HW_MC_PWM) = count;
+    TIMER_CH1CV(HW_MC_DTIM) = count;
 }
 
 /**
@@ -75,7 +75,7 @@ static inline void HAL_MC_ADC_TrigTime_Set(Q32U_ count)
  */
 static inline void HAL_MC_PWM_Freq_Set(Q32U_ count)
 {
-    TIMER_CAR(HW_MC_PWM) = (count - 1U);
+    TIMER_CAR(HW_MC_DTIM) = (count - 1U);
 }
 
 /**
@@ -329,7 +329,7 @@ static inline Q32U_ HAL_MC_HALL_TIM_Count_Read(void)
 static inline void HAL_MC_SWITCH_TIM_Delay(Q32U_ ccr_value)
 {
     TIMER_CNT(HW_MC_STIM)   = 0U;
-    TIMER_CH0CV(HW_MC_STIM) = (Q32U_)ccr_value;
+    TIMER_CH1CV(HW_MC_STIM) = (Q32U_)ccr_value;
     TIMER_CTL0(HW_MC_STIM) |= (Q32U_)TIMER_CTL0_CEN;
 }
 

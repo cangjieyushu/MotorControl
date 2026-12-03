@@ -68,7 +68,7 @@
 
 #define HW_PWM_INIT_FREQ                        (HW_PWM_FREQ_1K)                        /* kHz，初始化开关频率 */
 #define HW_PWM_LOW_FREQ                         (HW_PWM_FREQ_1K)                        /* kHz，低速开关频率 */
-#define HW_PWM_HIGH_FREQ                        (HW_PWM_FREQ_8K)                        /* kHz，高速开关频率 */
+#define HW_PWM_HIGH_FREQ                        (HW_PWM_FREQ_12K)                        /* kHz，高速开关频率 */
 
 #define HW_PWM_INIT_VALUE                       (Q32U_)(HW_PWM_PRE_FREQ/HW_PWM_INIT_FREQ)
 #define HW_PWM_LOW_VALUE                        (Q32U_)(HW_PWM_PRE_FREQ/HW_PWM_LOW_FREQ)

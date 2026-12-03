@@ -228,9 +228,9 @@ void Systask_10ms_Flow(void)
         MC_API_Motor_Set_Dir(HW_FUN_MC_MOTOR_NUMBER_N0, Systask.Dir_Target);
         MC_API_Motor_Set_Speed(HW_FUN_MC_MOTOR_NUMBER_N0, Systask.Speed_rpm_Target);
 
-        Systask.Speed_rpm    = MC_API_Motor_Read_Speed (HW_FUN_MC_MOTOR_NUMBER_N0);
-        Systask.Iphase_0p01A = MC_API_Motor_Read_Iphase(HW_FUN_MC_MOTOR_NUMBER_N0);
-        Systask.IBus_0p01A   = MC_API_Motor_Read_Ibus  (HW_FUN_MC_MOTOR_NUMBER_N0);
+        Systask.Speed_rpm       = MC_API_Motor_Read_Speed (HW_FUN_MC_MOTOR_NUMBER_N0);
+        Systask.Iphase_mA       = MC_API_Motor_Read_Iphase(HW_FUN_MC_MOTOR_NUMBER_N0);
+        Systask.IBus_mA         = MC_API_Motor_Read_Ibus  (HW_FUN_MC_MOTOR_NUMBER_N0);
 #endif
 
         /* ---- 1. °´¼ü / VR ¿ØÖÆ ---- */

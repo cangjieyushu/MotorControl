@@ -39,6 +39,7 @@
 
 /* ---- 电机控制 ---- */
 #define HW_MC_ADC                       ADC                     /* 电机控制 ADC：相电流 / BEMF / 母线 / 温度采样 */
+#define HW_MC_DTIM                      TIMER14                 /* 主定时器输出 */
 #define HW_MC_PWM                       TIMER0                  /* 三相 PWM，互补输出 */
 #define HW_MC_HTIM                      TIMER13                 /* HALL 换相计时 */
 #define HW_MC_STIM                      TIMER2                  /* SWITCH 状态计时 */
@@ -154,9 +155,6 @@
 #define HW_MC_PWM_WL_GPIO_Port          GPIOB
 #define HW_MC_PWM_WL_Pin                GPIO_PIN_15
 #define HW_MC_PWM_WL_CHANNEL            TIMER_CH_2
-
-/* TIMER0_CH3 用于 ADC 触发，仅内部 OC4REF 信号，不输出到引脚 */
-#define HW_MC_PWM_TRIG_ADC_CHANNEL      TIMER_CH_3
 
 /* 刹车输入：PB12 */
 #define HW_MC_PWM_BRK_GPIO_Port         GPIOB

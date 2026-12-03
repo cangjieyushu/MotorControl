@@ -820,7 +820,12 @@ EM_FLAG_STATE MCSQ_Stall_Check(ST_STALL_CONTROL* pSTALL_CTRL, ST_MCSQ_CONTROL* p
             motor_switch_cnt_min = pMS_CTRL->MCSQ_BLDC.Freq_Cal.V_Q32U_60Deg_Time_cnt_tmp[i];
         }
     }
-
+    
+    if((motor_switch_cnt_min <= pSTALL_CTRL->P_Q32U_Stall_Switch_Min_Time_TL) && (pMS_CTRL->MCSQ_BLDC.Freq_Cal.O_Q32U_Switch_cnt >= 240U))
+    {
+        flag_tmp = SUCS;
+    }
+    
     if ((Q16I_LFT_06(motor_switch_cnt_min) < (pSTALL_CTRL->P_Q06U_Stall_Switch_Coeff * motor_switch_cnt_max))
     && (pMS_CTRL->MCSQ_BLDC.Freq_Cal.O_Q32U_Switch_cnt >= 360U))
     {

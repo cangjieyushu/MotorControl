@@ -374,8 +374,18 @@ void MCSQ_Run_Flow(ST_MCSQ_TASK* pMotor)
 
             pMotor->MCSQ_CTRL.PID_Iphase.I_Q14I_Rf = pMotor->MCSQ_CTRL.MCSQ_BLDC.P_Q14U_Iphase_Max_pu;
             pMotor->MCSQ_CTRL.PID_Iphase.I_Q14I_Fb = pMotor->MCSQ_CTRL.MCSQ_BLDC.FL_Iphase.O_Q14I_LPF_Out;
-            PID_Inc_Cal_T(&pMotor->MCSQ_CTRL.PID_Iphase);
-            pMotor->MCSQ_CTRL.PWM_CTRL.I_Q14U_Duty_Iphase = pMotor->MCSQ_CTRL.PID_Iphase.O_Q14I_Output;
+            
+            if(pMotor->MCSQ_CTRL.PID_Iphase.I_Q14I_Fb >= pMotor->MCSQ_CTRL.PID_Iphase.I_Q14I_Rf)
+            {
+                PID_Inc_Cal_T(&pMotor->MCSQ_CTRL.PID_Iphase);
+                pMotor->MCSQ_CTRL.PWM_CTRL.I_Q14U_Duty_Iphase = pMotor->MCSQ_CTRL.PID_Iphase.O_Q14I_Output;
+                PID_Inc_Init_T(&pMotor->MCSQ_CTRL.PID_Freq, pMotor->MCSQ_CTRL.PWM_CTRL.I_Q14U_Duty_Iphase);
+            }
+            else
+            {
+                PID_Inc_Init_T(&pMotor->MCSQ_CTRL.PID_Iphase, pMotor->MCSQ_CTRL.PWM_CTRL.O_Q14U_Duty_Set);
+                pMotor->MCSQ_CTRL.PWM_CTRL.I_Q14U_Duty_Iphase = pMotor->MCSQ_CTRL.PWM_CTRL.P_Q14U_Duty_Max;
+            }
 
             MCSQ_PWM_Freq_Switch(&pMotor->MCSQ_CTRL.PWM_CTRL);
 
@@ -479,19 +489,37 @@ void MCSQ_Speed_Flow(Q32U_ motor_num)
 
         if (pMotor->Motor_Flag.bit.motor_busA_flag == 1U)
         {
-            pMotor->MCSQ_CTRL.PID_Ibus.I_Q14I_Rf = pMotor->MCSQ_CTRL.MCSQ_BLDC.P_Q14U_Ibus_Max_pu;
+            pMotor->MCSQ_CTRL.PID_Ibus.I_Q14I_Rf = pMotor->MCSQ_CTRL.MCSQ_BLDC.P_Q14U_Ibus_Max_pu;;
             pMotor->MCSQ_CTRL.PID_Ibus.I_Q14I_Fb = pMotor->MCSQ_CTRL.MCSQ_BLDC.FL_Ibus.O_Q14I_LPF_Out;
-            PID_Inc_Cal_T(&pMotor->MCSQ_CTRL.PID_Ibus);
-
-            pMotor->MCSQ_CTRL.PWM_CTRL.I_Q14U_Duty_Ibus = pMotor->MCSQ_CTRL.PID_Ibus.O_Q14I_Output;
+            
+            if(pMotor->MCSQ_CTRL.PID_Ibus.I_Q14I_Fb >= pMotor->MCSQ_CTRL.PID_Ibus.I_Q14I_Rf)
+            {
+                PID_Inc_Cal_T(&pMotor->MCSQ_CTRL.PID_Ibus);
+                pMotor->MCSQ_CTRL.PWM_CTRL.I_Q14U_Duty_Ibus = pMotor->MCSQ_CTRL.PID_Ibus.O_Q14I_Output;
+                PID_Inc_Init_T(&pMotor->MCSQ_CTRL.PID_Freq, pMotor->MCSQ_CTRL.PWM_CTRL.I_Q14U_Duty_Ibus);
+            }
+            else
+            {
+                PID_Inc_Init_T(&pMotor->MCSQ_CTRL.PID_Ibus, pMotor->MCSQ_CTRL.PWM_CTRL.O_Q14U_Duty_Set);
+                pMotor->MCSQ_CTRL.PWM_CTRL.I_Q14U_Duty_Ibus = pMotor->MCSQ_CTRL.PWM_CTRL.P_Q14U_Duty_Max;
+            }
         }
         else if (pMotor->Motor_Flag.bit.motor_busP_flag == 1U)
         {
-            pMotor->MCSQ_CTRL.PID_Ibus.I_Q14I_Rf = Q32I_RHT_14(pMotor->MCSQ_CTRL.MCSQ_BLDC.P_Q14U_Ibus_Max_pu * pMotor->MCSQ_CTRL.MCSQ_BLDC.P_Q14U_Vbus_Max_pu);
-            pMotor->MCSQ_CTRL.PID_Ibus.I_Q14I_Fb = Q32I_RHT_14(pMotor->MCSQ_CTRL.MCSQ_BLDC.FL_Ibus.O_Q14I_LPF_Out * pMotor->MCSQ_CTRL.MCSQ_BLDC.V_Q14U_Vbus_pu);
-            PID_Inc_Cal_T(&pMotor->MCSQ_CTRL.PID_Ibus);
-
-            pMotor->MCSQ_CTRL.PWM_CTRL.I_Q14U_Duty_Ibus = pMotor->MCSQ_CTRL.PID_Ibus.O_Q14I_Output;
+            pMotor->MCSQ_CTRL.PID_Ibus.I_Q14I_Rf = Q32I_RHT_14(pMotor->MCSQ_CTRL.MCSQ_BLDC.P_Q14U_Ibus_Max_pu*pMotor->MCSQ_CTRL.MCSQ_BLDC.P_Q14U_Vbus_Max_pu);
+            pMotor->MCSQ_CTRL.PID_Ibus.I_Q14I_Fb = Q32I_RHT_14(pMotor->MCSQ_CTRL.MCSQ_BLDC.FL_Ibus.O_Q14I_LPF_Out*pMotor->MCSQ_CTRL.MCSQ_BLDC.V_Q14U_Vbus_pu);
+            
+            if(pMotor->MCSQ_CTRL.PID_Ibus.I_Q14I_Fb >= pMotor->MCSQ_CTRL.PID_Ibus.I_Q14I_Rf)
+            {
+                PID_Inc_Cal_T(&pMotor->MCSQ_CTRL.PID_Ibus);
+                pMotor->MCSQ_CTRL.PWM_CTRL.I_Q14U_Duty_Ibus = pMotor->MCSQ_CTRL.PID_Ibus.O_Q14I_Output;
+                PID_Inc_Init_T(&pMotor->MCSQ_CTRL.PID_Freq, pMotor->MCSQ_CTRL.PWM_CTRL.I_Q14U_Duty_Ibus);
+            }
+            else
+            {
+                PID_Inc_Init_T(&pMotor->MCSQ_CTRL.PID_Ibus, pMotor->MCSQ_CTRL.PWM_CTRL.O_Q14U_Duty_Set);
+                pMotor->MCSQ_CTRL.PWM_CTRL.I_Q14U_Duty_Ibus = pMotor->MCSQ_CTRL.PWM_CTRL.P_Q14U_Duty_Max;
+            }
         }
         else
         {
@@ -557,25 +585,33 @@ void MCSQ_Switch_Flow(Q32U_ motor_num)
 {
     ST_MCSQ_TASK* pMotor = pMCSQ_Task[motor_num];
 
-    if (pMotor->Motor_Flow == MOTOR_STATE_RUN)
+    if(pMotor->Motor_Error.Motor_Error_Flag.all == 0U)
     {
-        if (pMotor->MCSQ_CTRL.MCSQ_BLDC.SQ_Flow == SQUARE_CROSS_SUCC)
+        if (pMotor->Motor_Flow == MOTOR_STATE_RUN)
         {
-            HAL_MC_SWITCH_TIM_Stop();
-            pMotor->MCSQ_CTRL.MCSQ_BLDC.SQ_Flow = SQUARE_SWITCH_SUCC;
-            pMotor->MCSQ_CTRL.MCSQ_BLDC.Sector = Next_Sector[pMotor->MCSQ_CTRL.MCSQ_BLDC.Sector];
-            HPWMLPWM_Set[pMotor->MCSQ_CTRL.MCSQ_BLDC.Sector][pMotor->MCSQ_CTRL.MCSQ_BLDC.DIR_Set](pMotor->MCSQ_CTRL.PWM_CTRL.O_Q32U_Duty_PWMCount);
-            HAL_MC_SWITCH_TIM_Delay(pMotor->MCSQ_CTRL.PWM_CTRL.P_Q32U_TIM_Delay_Value);
+            if (pMotor->MCSQ_CTRL.MCSQ_BLDC.SQ_Flow == SQUARE_CROSS_SUCC)
+            {
+                HAL_MC_SWITCH_TIM_Stop();
+                pMotor->MCSQ_CTRL.MCSQ_BLDC.SQ_Flow = SQUARE_SWITCH_SUCC;
+                pMotor->MCSQ_CTRL.MCSQ_BLDC.Sector = Next_Sector[pMotor->MCSQ_CTRL.MCSQ_BLDC.Sector];
+                HPWMLPWM_Set[pMotor->MCSQ_CTRL.MCSQ_BLDC.Sector][pMotor->MCSQ_CTRL.MCSQ_BLDC.DIR_Set](pMotor->MCSQ_CTRL.PWM_CTRL.O_Q32U_Duty_PWMCount);
+                HAL_MC_SWITCH_TIM_Delay(pMotor->MCSQ_CTRL.PWM_CTRL.P_Q32U_TIM_Delay_Value);
+            }
+            else if (pMotor->MCSQ_CTRL.MCSQ_BLDC.SQ_Flow == SQUARE_SWITCH_SUCC)
+            {
+                HAL_MC_SWITCH_TIM_Stop();
+                pMotor->MCSQ_CTRL.MCSQ_BLDC.SQ_Flow = SQUARE_DIAG_ING;
+            }
         }
-        else if (pMotor->MCSQ_CTRL.MCSQ_BLDC.SQ_Flow == SQUARE_SWITCH_SUCC)
+        else
         {
             HAL_MC_SWITCH_TIM_Stop();
-            pMotor->MCSQ_CTRL.MCSQ_BLDC.SQ_Flow = SQUARE_DIAG_ING;
         }
     }
     else
     {
         HAL_MC_SWITCH_TIM_Stop();
+        HAL_MC_HPWM_LPWM_Close();
     }
 }
 

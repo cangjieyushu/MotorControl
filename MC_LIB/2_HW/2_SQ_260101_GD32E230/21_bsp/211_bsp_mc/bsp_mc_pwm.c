@@ -87,6 +87,16 @@ void BSP_MC_PWM_Init(void)
     timer_initpara.repetitioncounter = 0;
     timer_init(HW_MC_PWM, &timer_initpara);
 
+    timer_deinit(HW_MC_DTIM);
+    timer_struct_para_init(&timer_initpara);
+    timer_initpara.prescaler         = (Q32U_)HW_PWM_PRESCALER - 1U;
+    timer_initpara.alignedmode       = TIMER_COUNTER_EDGE;
+    timer_initpara.counterdirection  = TIMER_COUNTER_UP;
+    timer_initpara.period            = HW_PWM_INIT_VALUE - 1U;
+    timer_initpara.clockdivision     = TIMER_CKDIV_DIV4;
+    timer_initpara.repetitioncounter = 0;
+    timer_init(HW_MC_DTIM, &timer_initpara);
+    
     /* ---- 2. CH0/1/2 互补 PWM 输出配置 ---- */
     timer_channel_output_struct_para_init(&timer_ocinitpara);
     timer_ocinitpara.outputstate  = TIMER_CCX_ENABLE;
@@ -113,11 +123,6 @@ void BSP_MC_PWM_Init(void)
     timer_channel_output_mode_config(HW_MC_PWM, HW_MC_PWM_WH_CHANNEL, TIMER_OC_MODE_PWM0);
     timer_channel_output_shadow_config(HW_MC_PWM, HW_MC_PWM_WH_CHANNEL, TIMER_OC_SHADOW_ENABLE);
 
-    /* ---- 4. CH3：内部触发 ADC（不输出到引脚） ---- */
-    timer_channel_output_pulse_value_config(HW_MC_PWM, HW_MC_PWM_TRIG_ADC_CHANNEL, 0);
-    timer_channel_output_mode_config(HW_MC_PWM, HW_MC_PWM_TRIG_ADC_CHANNEL, TIMER_OC_MODE_PWM0);
-    timer_channel_output_shadow_config(HW_MC_PWM, HW_MC_PWM_TRIG_ADC_CHANNEL, TIMER_OC_SHADOW_ENABLE);
-
     /* CH0~CH2 主/补输出在配置阶段先关闭，等主输出使能时统一打开 */
     TIMER_CHCTL2(HW_MC_PWM) &= (~(Q32U_)(TIMER_CHCTL2_CH0EN  | TIMER_CHCTL2_CH1EN  | TIMER_CHCTL2_CH2EN
                                        | TIMER_CHCTL2_CH0NEN | TIMER_CHCTL2_CH1NEN | TIMER_CHCTL2_CH2NEN));
@@ -143,8 +148,19 @@ void BSP_MC_PWM_Init(void)
     timer_flag_clear(HW_MC_PWM, TIMER_FLAG_CH3);
     timer_flag_clear(HW_MC_PWM, TIMER_INTF_BRKIF);
 
-    /* ---- 7. 启动 TIMER0 ---- */
+    /* ---- 7. 主模式配置 ---- */
+    
+    timer_master_slave_mode_config(HW_MC_DTIM, TIMER_MASTER_SLAVE_MODE_ENABLE);
+    timer_master_output_trigger_source_select(HW_MC_DTIM, TIMER_TRI_OUT_SRC_UPDATE);
+    
+    /* HAL_MOTOR_PWM counter enable */
+    timer_slave_mode_select(HW_MC_PWM, TIMER_SLAVE_MODE_DISABLE);
     timer_enable(HW_MC_PWM);
+    
+    timer_enable(HW_MC_DTIM);
+    
+    timer_input_trigger_source_select(HW_MC_PWM, TIMER_SMCFG_TRGSEL_ITI0); // 或确认后的正确 ITI
+    timer_slave_mode_select(HW_MC_PWM, TIMER_SLAVE_MODE_RESTART);
 
     timer_flag_clear(HW_MC_PWM, TIMER_FLAG_UP);
     timer_flag_clear(HW_MC_PWM, TIMER_FLAG_CH0);
@@ -159,10 +175,9 @@ void BSP_MC_PWM_Init(void)
     timer_interrupt_flag_clear(HW_MC_PWM, TIMER_INT_FLAG_CH0);
     timer_interrupt_flag_clear(HW_MC_PWM, TIMER_INT_FLAG_CH1);
     timer_interrupt_flag_clear(HW_MC_PWM, TIMER_INT_FLAG_CH2);
-    timer_interrupt_flag_clear(HW_MC_PWM, TIMER_INT_FLAG_CH3);
     timer_interrupt_flag_clear(HW_MC_PWM, TIMER_INTF_BRKIF);
 
     /* ---- 8. 中断使能 ---- */
-    timer_interrupt_enable(HW_MC_PWM, TIMER_INT_CH3);   /* CH3 触发 ADC 中断 */
-    /* timer_interrupt_enable(HW_MC_PWM, TIMER_INT_BRK); */   /* 刹车中断暂不使能 */
+    timer_interrupt_flag_clear(HW_MC_DTIM, TIMER_FLAG_CH1);
+    timer_interrupt_enable(HW_MC_DTIM, TIMER_INT_CH1);
 }

@@ -298,8 +298,8 @@ typedef struct {
 
     Q32I_ Max_Speed_rpm;        /**< 最高转速（rpm） */
     Q32I_ Min_Speed_rpm;        /**< 最低转速（rpm） */
-    Q32I_ Max_Iphase_0p01A;     /**< 相电流满量程（0.01A） */
-    Q32I_ Max_IBus_0p01A;       /**< 母线电流满量程（0.01A） */
+    Q32I_ Max_Iphase_mA;     /**< 相电流满量程（0.01A） */
+    Q32I_ Max_IBus_mA;       /**< 母线电流满量程（0.01A） */
 } ST_MOTOR_API;
 
 /* ======================== 4. Globals ====================== */

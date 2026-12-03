@@ -82,8 +82,8 @@ typedef struct{
     Q32U_                       Dir_Target;
     Q32U_                       Speed_rpm_Target;
     Q32I_                       Speed_rpm;
-    Q32I_                       Iphase_0p01A;
-    Q32I_                       IBus_0p01A;
+    Q32I_                       Iphase_mA;
+    Q32I_                       IBus_mA;
 
     Q32U_                       V_Q32U_Error_Code;
 

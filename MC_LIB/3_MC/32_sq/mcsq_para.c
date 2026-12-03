@@ -23,10 +23,10 @@ ST_MCSQ_TASK MCSQ_Task = {
     .Motor_Flag.bit.motor_busA_flag  = I_BUS_CLOSE_EN,
     .Motor_Flag.bit.motor_busP_flag  = P_BUS_CLOSE_EN,
 
-    .Motor_API.Max_Speed_rpm     = (Q32U_)MOTOR_MAX_SPEED,
-    .Motor_API.Min_Speed_rpm     = (Q32U_)MOTOR_MIN_SPEED,
-    .Motor_API.Max_Iphase_0p01A  = 100 * (Q32U_)I_BASE,
-    .Motor_API.Max_IBus_0p01A    = 100 * (Q32U_)I_BASE,
+    .Motor_API.Max_Speed_rpm    = (Q32U_)MOTOR_MAX_SPEED,
+    .Motor_API.Min_Speed_rpm    = (Q32U_)MOTOR_MIN_SPEED,
+    .Motor_API.Max_Iphase_mA    = (Q32U_)(1000.0f * I_BASE),
+    .Motor_API.Max_IBus_mA      = (Q32U_)(1000.0f * I_BASE),
 
     .MCSQ_CTRL.MCSQ_BLDC.FL_Iphase.P_Q14I_LPF_Coeff  = IPHASE_FILTER_COEFF,
     .MCSQ_CTRL.MCSQ_BLDC.FL_Freq.P_Q14I_LPF_Coeff    = FREQ_FILTER_COEFF,
@@ -132,7 +132,8 @@ ST_MCSQ_TASK MCSQ_Task = {
 
     .MCSQ_CTRL.STALL_CTRL.P_Q16U_Stall_Count        = MOTOR_STALL_ERROR_TIME,
     .MCSQ_CTRL.STALL_CTRL.P_Q06U_Stall_Switch_Coeff = MOTOR_STALL_SWITCH_COEFF,
-
+    .MCSQ_CTRL.STALL_CTRL.P_Q32U_Stall_Switch_Min_Time_TL = MOTOR_STALL_SWITCH_MIN_TIME_TL,
+    
     .Motor_Error.P_Q32U_MOS_Error_Count = MOS_ERROR_COUNT,
 
     .Motor_Error.Over_Voltage.P_Q14I_Check_TL    = OVER_VOLTAGE_PROTECT_LEVEL_TL,
